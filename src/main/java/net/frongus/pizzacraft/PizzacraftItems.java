@@ -33,7 +33,7 @@ public class PizzacraftItems {
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our cheese_pizza item to the ingredients group.
         // This is a test to see if we can do it and to follow the tutorial, needs to be removed later.
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.CHEESE_PIZZA));
     }
 }
