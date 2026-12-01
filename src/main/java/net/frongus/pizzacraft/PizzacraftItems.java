@@ -1,8 +1,10 @@
 package net.frongus.pizzacraft;
 
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
 import java.util.function.Function;
@@ -28,7 +30,11 @@ public class PizzacraftItems {
     );
 
     public static void initialize(){
-
+        // Get the event for modifying entries in the ingredients group.
+        // And register an event handler that adds our cheese_pizza item to the ingredients group.
+        // This is a test to see if we can do it and to follow the tutorial, needs to be removed later.
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.CHEESE_PIZZA));
     }
 }
 
