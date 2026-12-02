@@ -64,6 +64,20 @@ public class PizzacraftItems {
             //.food(new FoodProperties.Builder().build())
     );
 
+    public static final Item BACON_PIZZA = register(
+            PizzacraftItemIds.BACON_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
+    public static final Item MUSHROOM_PIZZA = register(
+            PizzacraftItemIds.MUSHROOM_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
     public static void initialize(){
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our cheese_pizza item to the ingredients group.
@@ -80,6 +94,10 @@ public class PizzacraftItems {
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.SAUSAGE_PIZZA));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.VEGGIE_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.BACON_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.MUSHROOM_PIZZA));
     }
 }
 
