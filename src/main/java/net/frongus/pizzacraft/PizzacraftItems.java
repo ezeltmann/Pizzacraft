@@ -29,12 +29,57 @@ public class PizzacraftItems {
             //.food(new FoodProperties.Builder().build())
     );
 
+    public static final Item ANCHOVY_PIZZA = register(
+            PizzacraftItemIds.ANCHOVY_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
+    public static final Item HAWAIIAN_PIZZA = register(
+            PizzacraftItemIds.HAWAIIAN_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
+    public static final Item PEPPERONI_PIZZA = register(
+            PizzacraftItemIds.PEPPERONI_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
+    public static final Item SAUSAGE_PIZZA = register(
+            PizzacraftItemIds.SAUSAGE_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
+    public static final Item VEGGIE_PIZZA = register(
+            PizzacraftItemIds.VEGGIE_PIZZA,
+            Item::new,
+            new Item.Properties()
+            //.food(new FoodProperties.Builder().build())
+    );
+
     public static void initialize(){
         // Get the event for modifying entries in the ingredients group.
         // And register an event handler that adds our cheese_pizza item to the ingredients group.
         // This is a test to see if we can do it and to follow the tutorial, needs to be removed later.
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.CHEESE_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.ANCHOVY_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.HAWAIIAN_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.PEPPERONI_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.SAUSAGE_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.VEGGIE_PIZZA));
     }
 }
 

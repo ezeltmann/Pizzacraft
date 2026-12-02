@@ -1,3 +1,8 @@
 {
-  "item.pizzacraft.cheese_pizza": "Cheese Pizza"
+  "item.pizzacraft.cheese_pizza": "Cheese Pizza",
+  "item.pizzacraft.anchovy_pizza": "Anchovy Pizza",
+  "item.pizzacraft.hawaiian_pizza": "Hawaiian Pizza",
+  "item.pizzacraft.pepperoni_pizza": "Pepperoni Pizza",
+  "item.pizzacraft.sausage_pizza": "Sausage Pizza",
+  "item.pizzacraft.veggie_pizza": "Veggie Pizza"
 }
