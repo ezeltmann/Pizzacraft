@@ -4,8 +4,14 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 import java.util.function.Function;
 
@@ -22,25 +28,41 @@ public class PizzacraftItems {
         return item;
     }
 
+    public static final Consumable WATER_BREATHING_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                       new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 20, 1), 1.0f))
+            .build();
+
+    public static final Consumable LUCKY_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.LUCK, 20 * 20, 1), 1.0f))
+            .build();
+
+
+    //Nutrition Properties for Pizzas Without Toppings
+    public static final FoodProperties PLAIN_PIZZA = (new FoodProperties.Builder())
+            .nutrition(14).saturationModifier(0.8f).build();
+
+    //Nutrition Properties for Pizzas with Toppings
+    public static final FoodProperties PIZZA_WITH_TOPPINGS = (new FoodProperties.Builder())
+            .nutrition(16).saturationModifier(0.8f).build();
+
     public static final Item CHEESE_PIZZA = register(
             PizzacraftItemIds.CHEESE_PIZZA,
             Item::new,
-            new Item.Properties()
-            //.food(new FoodProperties.Builder().build())
+            new Item.Properties().food(PLAIN_PIZZA)
     );
 
     public static final Item ANCHOVY_PIZZA = register(
             PizzacraftItemIds.ANCHOVY_PIZZA,
             Item::new,
-            new Item.Properties()
-            //.food(new FoodProperties.Builder().build())
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, WATER_BREATHING_COMPONENT)
     );
 
     public static final Item HAWAIIAN_PIZZA = register(
             PizzacraftItemIds.HAWAIIAN_PIZZA,
             Item::new,
-            new Item.Properties()
-            //.food(new FoodProperties.Builder().build())
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, LUCKY_COMPONENT)
     );
 
     public static final Item PEPPERONI_PIZZA = register(
