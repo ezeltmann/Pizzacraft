@@ -37,6 +37,27 @@ public class PizzacraftItems {
             .onConsume(new ApplyStatusEffectsConsumeEffect(
                     new MobEffectInstance(MobEffects.LUCK, 20 * 20, 1), 1.0f))
             .build();
+    public static final Consumable FIRE_RESISTANCE_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 20, 1), 1.0f))
+            .build();
+
+    public static final Consumable STRENGTH_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.STRENGTH, 20 * 20, 1), 1.0f))
+            .build();
+    public static final Consumable ABSORPTION_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.ABSORPTION, 20 * 20, 1), 1.0f))
+            .build();
+    public static final Consumable HASTE_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.HASTE, 20 * 20, 1), 1.0f))
+            .build();
+    public static final Consumable JUMP_BOOST_COMPONENT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.JUMP_BOOST, 20 * 20, 1), 1.0f))
+            .build();
 
 
     //Nutrition Properties for Pizzas Without Toppings
@@ -68,35 +89,35 @@ public class PizzacraftItems {
     public static final Item PEPPERONI_PIZZA = register(
             PizzacraftItemIds.PEPPERONI_PIZZA,
             Item::new,
-            new Item.Properties()
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, FIRE_RESISTANCE_COMPONENT)
             //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item SAUSAGE_PIZZA = register(
             PizzacraftItemIds.SAUSAGE_PIZZA,
             Item::new,
-            new Item.Properties()
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, STRENGTH_COMPONENT)
             //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item VEGGIE_PIZZA = register(
             PizzacraftItemIds.VEGGIE_PIZZA,
             Item::new,
-            new Item.Properties()
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, ABSORPTION_COMPONENT)
             //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item BACON_PIZZA = register(
             PizzacraftItemIds.BACON_PIZZA,
             Item::new,
-            new Item.Properties()
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, HASTE_COMPONENT)
             //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item MUSHROOM_PIZZA = register(
             PizzacraftItemIds.MUSHROOM_PIZZA,
             Item::new,
-            new Item.Properties()
+            new Item.Properties().food(PIZZA_WITH_TOPPINGS, JUMP_BOOST_COMPONENT)
             //.food(new FoodProperties.Builder().build())
     );
 
