@@ -15,6 +15,10 @@ public class PizzacraftItemIds {
     public static final ResourceKey<Item> BACON_PIZZA = create("bacon_pizza");
     public static final ResourceKey<Item> MUSHROOM_PIZZA = create("mushroom_pizza");
 
+    public static final ResourceKey<Item> CHEESE_CURDS = create("cheese_curds");
+
+    public static final ResourceKey<Item> MOZZ_CHEESE = create("mozz_cheese");
+
     public static ResourceKey<Item> create(String name) {
         // Create the item key.
         return ResourceKey.create(Registries.ITEM, Pizzacraft.id(name));

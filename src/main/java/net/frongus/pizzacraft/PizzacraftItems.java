@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
@@ -68,6 +69,12 @@ public class PizzacraftItems {
     public static final FoodProperties PIZZA_WITH_TOPPINGS = (new FoodProperties.Builder())
             .nutrition(16).saturationModifier(0.8f).build();
 
+    public static final FoodProperties FP_CHEESE_CURDS = (new FoodProperties.Builder())
+            .nutrition(4).saturationModifier(0.4f).build();
+
+    public static final FoodProperties FP_MOZZ_CHEESE = (new FoodProperties.Builder())
+            .nutrition(6).saturationModifier(0.5f).build();
+
     public static final Item CHEESE_PIZZA = register(
             PizzacraftItemIds.CHEESE_PIZZA,
             Item::new,
@@ -90,36 +97,46 @@ public class PizzacraftItems {
             PizzacraftItemIds.PEPPERONI_PIZZA,
             Item::new,
             new Item.Properties().food(PIZZA_WITH_TOPPINGS, FIRE_RESISTANCE_COMPONENT)
-            //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item SAUSAGE_PIZZA = register(
             PizzacraftItemIds.SAUSAGE_PIZZA,
             Item::new,
             new Item.Properties().food(PIZZA_WITH_TOPPINGS, STRENGTH_COMPONENT)
-            //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item VEGGIE_PIZZA = register(
             PizzacraftItemIds.VEGGIE_PIZZA,
             Item::new,
             new Item.Properties().food(PIZZA_WITH_TOPPINGS, ABSORPTION_COMPONENT)
-            //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item BACON_PIZZA = register(
             PizzacraftItemIds.BACON_PIZZA,
             Item::new,
             new Item.Properties().food(PIZZA_WITH_TOPPINGS, HASTE_COMPONENT)
-            //.food(new FoodProperties.Builder().build())
     );
 
     public static final Item MUSHROOM_PIZZA = register(
             PizzacraftItemIds.MUSHROOM_PIZZA,
             Item::new,
             new Item.Properties().food(PIZZA_WITH_TOPPINGS, JUMP_BOOST_COMPONENT)
-            //.food(new FoodProperties.Builder().build())
     );
+
+    public static final Item CHEESE_CURDS = register(
+            PizzacraftItemIds.CHEESE_CURDS,
+            Item::new,
+            new Item.Properties().food(FP_CHEESE_CURDS)
+                    .craftRemainder(Items.BOWL)
+                    .stacksTo(16)
+    );
+
+    public static final Item MOZZ_CHEESE = register(
+            PizzacraftItemIds.MOZZ_CHEESE,
+            Item::new,
+            new Item.Properties().food(FP_MOZZ_CHEESE)
+    );
+
 
     public static void initialize(){
         // Get the event for modifying entries in the ingredients group.
@@ -141,6 +158,10 @@ public class PizzacraftItems {
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.BACON_PIZZA));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.MUSHROOM_PIZZA));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.CHEESE_CURDS));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.MOZZ_CHEESE));
     }
 }
 
