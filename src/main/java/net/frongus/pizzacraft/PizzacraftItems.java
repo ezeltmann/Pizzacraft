@@ -129,6 +129,7 @@ public class PizzacraftItems {
             new Item.Properties().food(FP_CHEESE_CURDS)
                     .craftRemainder(Items.BOWL)
                     .stacksTo(16)
+                    .usingConvertsTo(Items.BOWL)
     );
 
     public static final Item MOZZ_CHEESE = register(
