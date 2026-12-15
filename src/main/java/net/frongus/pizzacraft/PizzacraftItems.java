@@ -75,6 +75,9 @@ public class PizzacraftItems {
     public static final FoodProperties FP_MOZZ_CHEESE = (new FoodProperties.Builder())
             .nutrition(6).saturationModifier(0.5f).build();
 
+    public static final FoodProperties FP_BREAD_STICK = (new FoodProperties.Builder())
+            .nutrition(7).saturationModifier(0.4f).build();
+
     public static final Item CHEESE_PIZZA = register(
             PizzacraftItemIds.CHEESE_PIZZA,
             Item::new,
@@ -138,6 +141,12 @@ public class PizzacraftItems {
             new Item.Properties().food(FP_MOZZ_CHEESE)
     );
 
+    public static final Item BREAD_STICK = register(
+            PizzacraftItemIds.BREAD_STICK,
+            Item::new,
+            new Item.Properties().food(FP_BREAD_STICK)
+    );
+
 
     public static void initialize(){
         // Get the event for modifying entries in the ingredients group.
@@ -163,6 +172,8 @@ public class PizzacraftItems {
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.CHEESE_CURDS));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register((creativeTab) -> creativeTab.accept(PizzacraftItems.MOZZ_CHEESE));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+                .register((creativeTab) -> creativeTab.accept(PizzacraftItems.BREAD_STICK));
     }
 }
 
