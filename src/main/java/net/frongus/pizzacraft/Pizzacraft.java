@@ -23,6 +23,7 @@ public class Pizzacraft implements ModInitializer {
 
 		LOGGER.info("Hello Fabric world! - From Pizzacraft!");
 		PizzacraftItems.initialize();
+		//PizzacraftCookingRecipes.register();
 	}
 
 	public static Identifier id(String path) {
